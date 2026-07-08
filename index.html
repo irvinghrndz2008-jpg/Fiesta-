@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cuenta Regresiva</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#050505;
+overflow:hidden;
+font-family:Georgia,serif;
+color:white;
+text-align:center;
+}
+
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top,#303030 0,#050505 70%);
+z-index:-2;
+}
+
+.moon{
+position:absolute;
+top:40px;
+right:40px;
+width:140px;
+height:140px;
+border-radius:50%;
+background:white;
+box-shadow:0 0 50px white;
+opacity:.85;
+}
+
+h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+#count{
+font-size:55px;
+margin-top:25px;
+font-weight:bold;
+}
+
+#mensaje{
+font-size:24px;
+margin-top:30px;
+color:#d8b56a;
+}
+
+.bat{
+position:absolute;
+font-size:40px;
+animation:fly 12s linear infinite;
+opacity:.7;
+}
+
+@keyframes fly{
+0%{transform:translateX(-150px) translateY(0);}
+100%{transform:translateX(calc(100vw + 200px)) translateY(-100px);}
+}
+
+.b1{top:10%;animation-delay:0s;}
+.b2{top:35%;animation-delay:3s;}
+.b3{top:60%;animation-delay:6s;}
+.b4{top:80%;animation-delay:9s;}
+
+button{
+margin-top:30px;
+padding:15px 30px;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+background:#8b0000;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="bat b1">🦇</div>
+<div class="bat b2">🦇</div>
+<div class="bat b3">🦇</div>
+<div class="bat b4">🦇</div>
+
+<div>
+
+<h1>La oscuridad se acerca...</h1>
+
+<div id="count"></div>
+
+<div id="mensaje">
+Cuenta regresiva para la fiesta
+</div>
+
+<button onclick="window.location.href='https://maps.app.goo.gl/Ydx6L8mUsktn1LR17?g_st=ic'">
+Ver ubicación
+</button>
+
+</div>
+
+<script>
+
+const destino=new Date("July 16, 2026 17:00:00").getTime();
+
+const intervalo=setInterval(function(){
+
+const ahora=new Date().getTime();
+
+const distancia=destino-ahora;
+
+const dias=Math.floor(distancia/(1000*60*60*24));
+const horas=Math.floor((distancia%(1000*60*60*24))/(1000*60*60));
+const minutos=Math.floor((distancia%(1000*60*60))/(1000*60));
+const segundos=Math.floor((distancia%(1000*60))/1000);
+
+document.getElementById("count").innerHTML=
+dias+"d "+
+horas+"h "+
+minutos+"m "+
+segundos+"s";
+
+if(distancia<0){
+
+clearInterval(intervalo);
+
+document.getElementById("count").innerHTML="🎉";
+
+document.getElementById("mensaje").innerHTML=
+"La fiesta ha comenzado";
+
+setTimeout(function(){
+
+window.location.href="https://maps.app.goo.gl/Ydx6L8mUsktn1LR17?g_st=ic";
+
+},3000);
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
